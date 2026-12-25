@@ -36,6 +36,8 @@
     "dev": "npm run codegen && vite",
     "build": "npm run codegen && tsc && vite build",
     "planner:test": "bun scripts/planner-regression.ts",
+    "gpui:dev": "cargo run --manifest-path gpui-app/Cargo.toml",
+    "gpui:check": "cargo check --manifest-path gpui-app/Cargo.toml",
     "preview": "vite preview",
     "tauri": "tauri",
     "android:build": "tauri android build --target aarch64",

@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+gpui-app/.venv
+gpui-app/.tools
+gpui-app/models
+gpui-app/target
 
 # Editor directories and files
 .vscode/*
@@ -42,3 +46,5 @@ graphify-out
 .agents
 .commandcode
 tasks.md
+scripts/__pycache__
+*.pyc
