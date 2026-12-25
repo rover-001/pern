@@ -10,12 +10,8 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { open } from "@tauri-apps/plugin-dialog";
-import { openUrl } from "@tauri-apps/plugin-opener";
-import pernLogo from "../assets/logo.png";
 import thinking3 from "../assets/thinking/thinking_3.png";
-import executing5 from "../assets/executing/executing_5.png";
 import executing6 from "../assets/executing/executing_6.png";
-import { MonitorSmartphone } from "lucide-react";
 
 interface Props {
   config: AppConfig | null;
@@ -111,20 +107,10 @@ export default function Onboarding({ config, onComplete }: Props) {
 
   // Check llama installation when reaching the AI engine step
   useEffect(() => {
-    if (step === 3) {
+    if (step === 1) {
       api.checkLlamaInstalled().then(setLlamaInstalled).catch(() => setLlamaInstalled(false));
     }
   }, [step]);
-
-  const handleNext = () => {
-    if (step === 0 && platformInfo?.os === "android") {
-      setStep(0.5);
-    } else if (step === 0.5) {
-      setStep(1);
-    } else {
-      setStep((s) => s + 1);
-    }
-  };
 
   const handleModelSelect = async (id: string) => {
     setSelectedModel(id);
@@ -193,61 +179,13 @@ export default function Onboarding({ config, onComplete }: Props) {
         className="onboarding-content"
         style={{ width: "100%", height: "100%" }}
       >
-        {/* Step 0: Welcome */}
+        {/* Step 1 of 3: Model and storage */}
         {step === 0 && (
           <div className="onboarding-card">
-            <img
-              src={pernLogo}
-              alt="Pern Logo"
-              style={{
-                width: "80px",
-                height: "80px",
-                objectFit: "contain",
-                borderRadius: "20px",
-                marginBottom: "1.25rem",
-                boxShadow: "0 8px 24px rgba(0,0,0,0.3)",
-              }}
-            />
-            <h1 className="onboarding-title">Welcome to Pern</h1>
-            <p className="onboarding-text">
-              Your local, private AI assistant. Pern runs entirely on your
-              device, ensuring your data never leaves your machine.
-            </p>
-            <div className="onboarding-footer">
-              <button className="btn btn-primary" onClick={handleNext}>
-                Get started <ChevronRight size={18} />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Step 0.5: Android Recommendation */}
-        {step === 0.5 && (
-          <div className="onboarding-card">
-            <MonitorSmartphone size={64} style={{ color: "var(--accent)", marginBottom: "1.25rem" }} />
-            <h1 className="onboarding-title">Try Desktop For Best Experience</h1>
-            <p className="onboarding-text" style={{ lineHeight: "1.6" }}>
-              Pern runs offline AI models locally. While Android is supported, models may run slower and consume significant battery.
-              <br/><br/>
-              For the best developer experience, we highly recommend using the <strong>Windows/Desktop</strong> application. You can download it at <span onClick={() => openUrl("https://pern.iparthsharma.me")} style={{ color: "var(--accent)", textDecoration: "underline", cursor: "pointer" }}>pern.iparthsharma.me</span>.
-            </p>
-            <div className="onboarding-footer">
-              <button className="btn" onClick={() => setStep(0)}>
-                Back
-              </button>
-              <button className="btn btn-primary" onClick={handleNext}>
-                I understand <ChevronRight size={18} />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Step 1: Choose Model */}
-        {step === 1 && (
-          <div className="onboarding-card">
+            <div className="onboarding-step-label">STEP 1 OF 3</div>
             <img
               src={thinking3}
-              alt="Thinking"
+              alt="Local model setup"
               style={{
                 width: "80px",
                 height: "80px",
@@ -257,10 +195,12 @@ export default function Onboarding({ config, onComplete }: Props) {
                 boxShadow: "0 8px 24px rgba(0,0,0,0.3)",
               }}
             />
-            <h1 className="onboarding-title">Bring your own model</h1>
-            <p className="onboarding-text">Pern works with any GGUF formatted local model. Pick one to get started.</p>
+            <h1 className="onboarding-title">Choose your local model</h1>
+            <p className="onboarding-text">
+              Pern keeps models on this device. Import a GGUF file now, or continue and add one later.
+            </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '100%', alignItems: 'center', margin: '2rem 0' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '100%', alignItems: 'center', margin: '1.25rem 0' }}>
               {selectedModel && selectedModel !== "qwen-1.5-1.8b-chat-q4" ? (
                 <div style={{ padding: '1rem', border: '1px solid var(--accent)', borderRadius: '8px', color: 'var(--accent)' }}>
                   Selected: {selectedModel}
@@ -285,42 +225,11 @@ export default function Onboarding({ config, onComplete }: Props) {
               >
                 Import .gguf File
               </button>
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>You can also do this later in Settings.</span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Model selection is optional. You can change it in Settings.</span>
             </div>
-
-            <div className="onboarding-footer">
-              <button className="btn" onClick={() => setStep(0)}>
-                Back
-              </button>
-              <button className="btn btn-primary" onClick={handleNext}>
-                Continue <ChevronRight size={18} />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Step 2: Configure Storage */}
-        {step === 2 && (
-          <div className="onboarding-card">
-            <img
-              src={executing5}
-              alt="Storage"
-              style={{
-                width: "80px",
-                height: "80px",
-                objectFit: "contain",
-                marginBottom: "1.25rem",
-                borderRadius: "20px",
-                boxShadow: "0 8px 24px rgba(0,0,0,0.3)",
-              }}
-            />
-            <h1 className="onboarding-title">Configure storage</h1>
-            <p className="onboarding-text">
-              Choose where Pern should store your local AI models.
-            </p>
 
             <div className="input-group">
-              <label className="input-label">Storage Path</label>
+              <label className="input-label">Model folder</label>
               <div className="path-input-container">
                 <input
                   type="text"
@@ -339,19 +248,17 @@ export default function Onboarding({ config, onComplete }: Props) {
             </div>
 
             <div className="onboarding-footer">
-              <button className="btn" onClick={() => setStep(1)}>
-                Back
-              </button>
-              <button className="btn btn-primary" onClick={() => setStep(3)}>
+              <button className="btn btn-primary" onClick={() => setStep(1)}>
                 Continue <ChevronRight size={18} />
               </button>
             </div>
           </div>
         )}
 
-        {/* Step 3: Setup AI Engine (llama-server installation) */}
-        {step === 3 && (
+        {/* Step 2 of 3: AI engine */}
+        {step === 1 && (
           <div className="onboarding-card">
+            <div className="onboarding-step-label">STEP 2 OF 3</div>
             <img
               src={executing6}
               alt="AI Engine"
@@ -513,12 +420,12 @@ export default function Onboarding({ config, onComplete }: Props) {
             )}
 
             <div className="onboarding-footer">
-              <button className="btn" onClick={() => setStep(2)}>
+              <button className="btn" onClick={() => setStep(0)}>
                 Back
               </button>
               <button
                 className="btn btn-primary"
-                onClick={() => setStep(4)}
+                onClick={() => setStep(2)}
                 disabled={!llamaInstalled}
               >
                 Continue <ChevronRight size={18} />
@@ -527,9 +434,10 @@ export default function Onboarding({ config, onComplete }: Props) {
           </div>
         )}
 
-        {/* Step 4: Finish Setup */}
-        {step === 4 && (
+        {/* Step 3 of 3: Ready */}
+        {step === 2 && (
           <div className="onboarding-card">
+            <div className="onboarding-step-label">STEP 3 OF 3</div>
             <h1 className="onboarding-title">Ready to Go!</h1>
             <p className="onboarding-text">
               Pern is set up and ready to use. 
@@ -539,7 +447,7 @@ export default function Onboarding({ config, onComplete }: Props) {
             </p>
 
             <div className="onboarding-footer" style={{ marginTop: '2rem' }}>
-              <button className="btn" onClick={() => setStep(3)}>
+              <button className="btn" onClick={() => setStep(1)}>
                 Back
               </button>
               <button className="btn btn-primary" onClick={onComplete}>

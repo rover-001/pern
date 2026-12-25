@@ -441,6 +441,15 @@ body,
     padding: 0;
 }
 
+.onboarding-step-label {
+    align-self: flex-start;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
 .onboarding-footer {
     margin-top: auto; /* Push to bottom */
     width: 100%;
